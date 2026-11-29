@@ -26,7 +26,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -q GamePortAndroid_v1.0.4_RealUpdate.zip
+        run: |
+          ZIP=$(find . -maxdepth 1 -name 'GamePortAndroid*.zip' | head -n 1)
+          test -n "$ZIP"
+          unzip -q "$ZIP"
 
       - name: Build GamePort APK
         run: cd GamePortAndroid && gradle assembleDebug --no-daemon -Pandroid.useAndroidX=true -Dorg.gradle.jvmargs=-Xmx3g
